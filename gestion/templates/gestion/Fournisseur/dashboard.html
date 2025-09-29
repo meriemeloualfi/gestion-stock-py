@@ -1,0 +1,47 @@
+{% extends "gestion/base_fournisseur.html" %}
+
+{% block title %}Tableau de Bord - {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="jumbotron">
+    <h1 class="display-4">Bienvenue, {% if request.user.first_name %}{{ request.user.first_name }} {{ request.user.last_name|default:'' }}{% else %}{{ request.user.username }}{% endif %}!</h1>
+    <p class="lead">Ceci est votre tableau de bord. Vous pouvez gérer vos livraisons et proposer de nouveaux produits.</p>
+    <hr class="my-4">
+    <p>Utilisez la navigation ci-dessus pour accéder aux différentes sections.</p>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">Vos Livraisons</div>
+            <div class="card-body">
+                <h5 class="card-title">Total des livraisons enregistrées: {{ livraisons_count }}</h5>
+                <p class="card-text">Suivez l'historique de vos livraisons et enregistrez-en de nouvelles.</p>
+                <a href="{% url 'fournisseur_livraisons_list' %}" class="btn btn-primary">Voir mes livraisons</a>
+                <a href="{% url 'fournisseur_ajouter_livraison' %}" class="btn btn-success">Enregistrer une livraison</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">Vos Propositions de Produits</div>
+            <div class="card-body">
+                <h5 class="card-title">Propositions en attente: {{ propositions_en_attente_count }}</h5>
+                <p class="card-text">Proposez de nouveaux produits et suivez le statut de vos propositions.</p>
+                <a href="{% url 'fournisseur_propositions_list' %}" class="btn btn-primary">Voir mes propositions</a>
+                <a href="{% url 'fournisseur_ajouter_proposition' %}" class="btn btn-info">Proposer un produit</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <h4>Informations de Profil</h4>
+    <p><strong>Nom de l'entreprise:</strong> {{ fournisseur_profile.libelle }}</p>
+    <p><strong>Email:</strong> {{ fournisseur_profile.email }}</p>
+    <p><strong>Téléphone:</strong> {{ fournisseur_profile.tel }}</p>
+    <p><strong>Adresse:</strong> {{ fournisseur_profile.adresse }}</p>
+    <a href="{% url 'fournisseur_profil' %}" class="btn btn-secondary">Modifier mon profil</a>
+</div>
+
+{% endblock %}

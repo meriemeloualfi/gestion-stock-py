@@ -1,0 +1,57 @@
+{% extends "gestion/base_fournisseur.html" %}
+
+{% block title %}{{ page_title|default:"Mes Propositions" }} - {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>{{ page_title|default:"Mes Propositions de Produits" }}</h2>
+    <a href="{% url 'fournisseur_ajouter_proposition' %}" class="btn btn-info">Proposer un nouveau produit</a>
+</div>
+
+{% if propositions %}
+    <table class="table table-striped table-hover">
+        <thead class="thead-light">
+            <tr>
+                <th>Nom du Produit</th>
+                <th>Catégorie Proposée</th>
+                <th>Prix Suggéré</th>
+                <th>Date Proposition</th>
+                <th>Statut</th>
+                <th>Feedback Admin</th>
+                <th>Image</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for proposition in propositions %}
+            <tr>
+                <td>{{ proposition.nom_produit_propose }}</td>
+                <td>{{ proposition.categorie_proposee|default:"N/A" }}</td>
+                <td>{{ proposition.prix_suggere_vente|default:"N/A" }} €</td>
+                <td>{{ proposition.date_proposition|date:"d/m/Y H:i" }}</td>
+                <td>
+                    <span class="badge badge-pill 
+                        {% if proposition.statut == 'en_attente' %}badge-warning
+                        {% elif proposition.statut == 'approuve' %}badge-success
+                        {% elif proposition.statut == 'rejete' %}badge-danger
+                        {% else %}badge-secondary{% endif %}">
+                        {{ proposition.get_statut_display }}
+                    </span>
+                </td>
+                <td>{{ proposition.feedback_admin|default:"Aucun feedback" }}</td>
+                <td>
+                    {% if proposition.image_proposee %}
+                        <img src="{{ proposition.image_proposee.url }}" alt="{{ proposition.nom_produit_propose }}" style="max-width: 50px; max-height: 50px;">
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div class="alert alert-info" role="alert">
+        Vous n'avez pas encore soumis de propositions de produits.
+    </div>
+{% endif %}
+{% endblock %}

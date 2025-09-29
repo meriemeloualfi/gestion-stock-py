@@ -1,0 +1,20 @@
+{% extends "gestion/base_fournisseur.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}{{ page_title|default:"Proposer un Produit" }} - {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h2>{{ page_title|default:"Proposer un Nouveau Produit" }}</h2>
+    </div>
+    <div class="card-body">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form|crispy }}
+            <button type="submit" class="btn btn-primary mt-3">Soumettre la Proposition</button>
+            <a href="{% url 'fournisseur_propositions_list' %}" class="btn btn-secondary mt-3">Annuler</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

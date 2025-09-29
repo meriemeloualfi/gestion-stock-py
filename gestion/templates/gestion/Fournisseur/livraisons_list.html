@@ -1,0 +1,43 @@
+{% extends "gestion/base_fournisseur.html" %}
+
+{% block title %}{{ page_title|default:"Mes Livraisons" }} - {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>{{ page_title|default:"Historique de mes Livraisons" }}</h2>
+    <a href="{% url 'fournisseur_ajouter_livraison' %}" class="btn btn-success">Enregistrer une nouvelle livraison</a>
+</div>
+
+{% if livraisons %}
+    <table class="table table-striped table-hover">
+        <thead class="thead-light">
+            <tr>
+                <th>ID Livraison</th>
+                <th>Produit</th>
+                <th>Quantité Livrée</th>
+                <th>Date Livraison Prévue</th>
+                <th>Date Livraison Effective</th>
+                <th>Statut</th>
+                <th>Notes</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for livraison in livraisons %}
+            <tr>
+                <td>{{ livraison.id }}</td>
+                <td>{{ livraison.produit.designation }}</td>
+                <td>{{ livraison.quantite_livree }}</td>
+                <td>{{ livraison.date_livraison_prevue|date:"d/m/Y" }}</td>
+                <td>{{ livraison.date_livraison|date:"d/m/Y H:i"|default:"-" }}</td>
+                <td><span class="badge badge-{% if livraison.statut == 'livree' %}success{% elif livraison.statut == 'en_cours' %}warning{% else %}secondary{% endif %}">{{ livraison.get_statut_display }}</span></td>
+                <td>{{ livraison.notes|truncatewords:10|default:"-" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div class="alert alert-info" role="alert">
+        Vous n'avez pas encore enregistré de livraisons.
+    </div>
+{% endif %}
+{% endblock %}

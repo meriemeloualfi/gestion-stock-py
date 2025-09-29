@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Fournisseur - StockMaster{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      overflow-x: hidden; /* Prevents horizontal scrollbar if sidebar is too wide */
+    }
+    .sidebar {
+      width: 220px;
+      height: 100vh;
+      background-color: #1e1e2f; /* Dark blue/purple from your image */
+      color: white;
+      position: fixed;
+      top: 0;
+      left: 0;
+      padding-top: 10px; /* Added some padding at the top */
+    }
+    .sidebar .brand {
+      padding: 10px 20px; /* Adjusted padding */
+      font-size: 22px;
+      font-weight: bold; /* Made brand bolder */
+      background-color: #151525; /* Slightly darker background for brand */
+      text-align: center;
+      margin-bottom: 20px; /* Space below brand */
+    }
+    .sidebar .profile-info {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .sidebar .profile-info img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        margin-bottom: 10px;
+        border: 2px solid #444; /* Optional border for avatar */
+    }
+    .sidebar .profile-info .user-name {
+        font-weight: bold;
+        font-size: 1.1em;
+        color: #f0f0f0; /* Lighter color for name */
+    }
+    .sidebar .profile-info .user-role {
+        font-size: 0.9em;
+        color: #aaa; /* Subdued color for role */
+    }
+    .sidebar a {
+      display: block;
+      color: #ccc;
+      padding: 12px 20px; /* Slightly increased padding for links */
+      text-decoration: none;
+      font-size: 0.95em; /* Adjusted font size */
+      border-left: 3px solid transparent; /* For active link indication */
+    }
+    .sidebar a:hover, .sidebar a.active { /* Added .active class styling */
+      background-color: #343a40; /* Darker hover/active background */
+      color: white;
+      border-left-color: #0d6efd; /* Blue indicator for active link */
+    }
+    .sidebar a i {
+        margin-right: 10px; /* Space between icon and text */
+    }
+    .sidebar .logout-link { /* Specific styling for logout if needed */
+        position: absolute;
+        bottom: 20px;
+        width: 100%;
+    }
+    .sidebar .logout-link a:hover {
+        background-color: #582c33; /* Different hover for logout */
+        border-left-color: #dc3545; /* Red indicator for logout */
+    }
+    .main-content { /* Renamed from .main to .main-content for clarity */
+      margin-left: 220px;
+      padding: 25px; /* Adjusted padding */
+      background-color: #f4f7f6; /* Light background for content area */
+      min-height: 100vh; /* Ensure it takes full height */
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <div class="brand">STOCKMASTER</div>
+    
+    <div class="profile-info">
+      <!-- You might want to use a static asset for a generic avatar or pass the image URL from context -->
+      <img src="https://secure.gravatar.com/avatar/?d=mp&s=192" alt="Avatar">
+      {% if request.user.is_authenticated and request.user.fournisseur_profile %}
+        <div class="user-name">{{ request.user.fournisseur_profile.libelle|default:request.user.username }}</div>
+      {% else %}
+        <div class="user-name">{{ request.user.username|default:"Utilisateur" }}</div>
+      {% endif %}
+      <div class="user-role">Fournisseur</div>
+    </div>
+
+    <a href="{% url 'fournisseur_dashboard' %}" class="{% if request.resolver_match.url_name == 'fournisseur_dashboard' %}active{% endif %}"><i class="bi bi-speedometer2"></i> Tableau de Bord</a>
+    <a href="{% url 'fournisseur_profil' %}" class="{% if request.resolver_match.url_name == 'fournisseur_profil' %}active{% endif %}"><i class="bi bi-person-circle"></i> Gérer le Profil</a>
+    <a href="{% url 'fournisseur_livraisons_list' %}" class="{% if request.resolver_match.url_name == 'fournisseur_livraisons_list' or request.resolver_match.url_name == 'fournisseur_ajouter_livraison' %}active{% endif %}"><i class="bi bi-truck"></i> Gérer Livraisons</a>
+    <a href="{% url 'fournisseur_propositions_list' %}" class="{% if request.resolver_match.url_name == 'fournisseur_propositions_list' or request.resolver_match.url_name == 'fournisseur_ajouter_proposition' %}active{% endif %}"><i class="bi bi-lightbulb"></i> Proposer Produits</a>
+    
+    <div class="logout-link">
+        <a href="{% url 'logout' %}" class="text-danger"><i class="bi bi-box-arrow-right"></i> Déconnexion</a>
+    </div>
+  </div>
+
+  <div class="main-content">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+</body>
+</html>

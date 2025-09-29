@@ -1,0 +1,20 @@
+{% extends "gestion/base_fournisseur.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}{{ page_title|default:"Enregistrer une Livraison" }} - {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h2>{{ page_title|default:"Enregistrer une Nouvelle Livraison" }}</h2>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            {{ form|crispy }}
+            <button type="submit" class="btn btn-primary mt-3">Enregistrer la Livraison</button>
+            <a href="{% url 'fournisseur_livraisons_list' %}" class="btn btn-secondary mt-3">Annuler</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
